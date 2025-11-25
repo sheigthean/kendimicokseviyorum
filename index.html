@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KENDİMİ ÇOK SEVİYORUM</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: #fff;
+      background: #020617;
+    }
+
+    /* -------- HERO (arka plan + büyük yazı) -------- */
+
+    .hero {
+      position: relative;
+      height: 70vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Yanlarda blur, siyah yok */
+    .hero-blur {
+      position: absolute;
+      inset: 0;
+      background-image: url("arka.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(35px) brightness(0.55);
+      transform: scale(1.2);
+      z-index: 1;
+    }
+
+    /* Ortadaki NET fotoğraf, yüz kesilmez */
+    .hero-center {
+      position: absolute;
+      inset: 0;
+      background-image: url("arka.jpg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 2;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      padding: 10px 16px 16px;
+      border-radius: 20px;
+      background: rgba(10,16,30,0.6);
+      border: 1px solid rgba(148,163,184,0.45);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.20em;
+      padding-inline: 0.25em;
+
+      background: linear-gradient(120deg, #fff7ed, #ffffff, #fdba74);
+      -webkit-background-clip: text;
+      color: transparent;
+
+      text-shadow:
+        0 0 10px rgba(0,0,0,0.9),
+        0 0 20px rgba(249,115,22,0.55);
+      animation: glow 2.4s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes glow {
+      0% {
+        text-shadow:
+          0 0 10px rgba(0,0,0,0.9),
+          0 0 18px rgba(249,115,22,0.4);
+        transform: scale(1);
+      }
+      50% {
+        text-shadow:
+          0 0 14px rgba(248,250,252,0.9),
+          0 0 32px rgba(249,115,22,0.95);
+        transform: scale(1.03);
+      }
+      100% {
+        text-shadow:
+          0 0 10px rgba(0,0,0,0.9),
+          0 0 18px rgba(249,115,22,0.4);
+        transform: scale(1);
+      }
+    }
+
+    /* -------- KEDİ BÖLÜMÜ -------- */
+
+    .cats {
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-top: 1px solid rgba(15,23,42,0.9);
+      padding: 20px 16px 18px;
+    }
+
+    .cats-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Bu yazı: başlığın altında, kedi kartlarının üstünde */
+    .cats-sub {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(248,250,252,0.9);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .cats-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(229,231,235,0.92);
+      margin-bottom: 10px;
+    }
+
+    .cat-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .cat-row::-webkit-scrollbar {
+      height: 6px;
+    }
+    .cat-row::-webkit-scrollbar-thumb {
+      background: rgba(55,65,81,0.9);
+      border-radius: 999px;
+    }
+
+    .cat-card {
+      flex: 0 0 150px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #111827, #020617);
+      border: 1px solid rgba(31,41,55,0.95);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+      transform: translateY(0) rotate(0deg);
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.18s ease;
+    }
+
+    .cat-card span {
+      display: block;
+      padding: 6px 8px 9px;
+      font-size: 0.78rem;
+      text-align: center;
+      color: rgba(229,231,235,0.9);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-5px) rotate(-1.2deg);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.9);
+      border-color: rgba(249,115,22,0.85);
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .cats-footnote {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: rgba(156,163,175,0.9);
+      text-align: right;
+    }
+
+    /* -------- MOBİL -------- */
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 60vh;
+      }
+
+      .hero-inner {
+        background: rgba(10,16,30,0.75);
+        padding: 10px 10px 14px;
+      }
+
+      .hero-title {
+        white-space: normal;
+        letter-spacing: 0.16em;
+      }
+
+      .cat-card {
+        flex: 0 0 135px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blur"></div>
+    <div class="hero-center"></div>
+
+    <div class="hero-inner">
+      <h1 class="hero-title">KENDİMİ ÇOK SEVİYORUM</h1>
+    </div>
+  </section>
+
+  <!-- KEDİ GALERİSİ -->
+  <section class="cats">
+    <div class="cats-inner">
+      <div class="cats-sub">VE KEDİLERİM DE BENİ ÇOK SEVİYOR 🐾</div>
+      <div class="cats-title">RESMİ FAN KULÜBÜM · KEDİLER</div>
+
+      <div class="cat-row">
+        <!-- 1: laptoplı sahne → Çizgi film seansı -->
+        <div class="cat-card">
+          <img src="kedi.jpg" alt="Kedi 1">
+          <span>Çizgi film seansı</span>
+        </div>
+
+        <!-- 2: sepette oturan beyaz gözlü -->
+        <div class="cat-card">
+          <img src="kedi (2).jpg" alt="Kedi 2">
+          <span>İki renk gözlü prenses</span>
+        </div>
+
+        <!-- 3: yakın plan beyaz surat -->
+        <div class="cat-card">
+          <img src="kedi (3).jpg" alt="Kedi 3">
+          <span>Yakın plan minnak surat</span>
+        </div>
+
+        <!-- 4: patisini kaldıran turuncu -->
+        <div class="cat-card">
+          <img src="kedi (4).jpg" alt="Kedi 4">
+          <span>Pati selamı</span>
+        </div>
+
+        <!-- 5: yatan turuncu -->
+        <div class="cat-card">
+          <img src="kedi (5).jpg" alt="Kedi 5">
+          <span>Asil turuncu poz</span>
+        </div>
+
+        <!-- 6: güneşte yatan beyaz -->
+        <div class="cat-card">
+          <img src="kedi (6).jpg" alt="Kedi 6">
+          <span>Güneş banyosu</span>
+        </div>
+      </div>
+
+      <div class="cats-footnote">
+        Kendini sev + kedileri sev = dünya daha güzel 💫
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
